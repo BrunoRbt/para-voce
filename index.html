@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para você ♥</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;
+    padding:48px 20px;background:radial-gradient(circle at 50% 15%,#3a1026,#12040b 72%);color:#ffe6ef;
+    font-family:Georgia,'Times New Roman',serif;text-align:center;overflow-x:hidden}
+  .poema{max-width:640px;margin:0;font-size:clamp(1.3rem,4.6vw,1.9rem);line-height:1.6;font-style:italic;
+    opacity:0;animation:surge 2.4s ease .3s forwards}
+  .coracao{color:#ec4880;font-style:normal;font-size:1.3rem;display:block;margin:10px 0}
+  .video{width:min(92vw,720px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+    box-shadow:0 12px 44px rgba(236,72,128,.35);opacity:0;animation:surge 2s ease 2.4s forwards}
+  .video iframe{width:100%;height:100%;border:0;display:block}
+  .flutua{position:fixed;bottom:-40px;color:#ec4880;opacity:.55;pointer-events:none;animation:sobe linear infinite}
+  @keyframes surge{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes sobe{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.poema,.video{animation:none;opacity:1}.flutua{display:none}}
+</style>
+</head>
+<body>
+  <p class="poema">
+    <span class="coracao">♥</span>
+    Assim como no livro nós ensina a não correr atrás de algo que já vem até nós, eu sigo varrendo a lua atrás do meu amor.
+    <span class="coracao">♥</span>
+  </p>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/0CEkbD3nepI?rel=0"
+      title="De Janeiro a Janeiro" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+<script>
+  for (let i = 0; i < 14; i++) {
+    const c = document.createElement('span');
+    c.className = 'flutua'; c.textContent = '♥';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = (12 + Math.random() * 18) + 'px';
+    c.style.animationDuration = (9 + Math.random() * 9) + 's';
+    c.style.animationDelay = (Math.random() * 10) + 's';
+    document.body.appendChild(c);
+  }
+</script>
+</body>
+</html>
